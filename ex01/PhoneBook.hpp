@@ -1,6 +1,7 @@
 #ifndef PHONEBOOK_HPP
 # define PHONEBOOK_HPP
 
+#include <sstream>
 #include "Contact.hpp"
 
 class PhoneBook
@@ -14,6 +15,7 @@ public:
 	void	IncrementNumberContact();
 	const Contact	GetContact(int index_contact) const;
 	void	ADD();
+	void	SEARCH();
 };
 
 #endif

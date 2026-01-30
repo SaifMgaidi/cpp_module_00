@@ -10,9 +10,11 @@ int	main(void)
 	while (choice != "EXIT")
 	{
 		std::cout << "What do you want to do ? ";
-		std::cin >> choice;
+		std::getline(std::cin, choice);
 		if (choice == "ADD")
 			phone.ADD();
+		if (choice == "SEARCH")
+			phone.SEARCH();
 	}
 	for (int i = 0; i < 8; ++i)
 	{
