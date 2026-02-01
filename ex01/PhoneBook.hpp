@@ -14,6 +14,8 @@ public:
 	~PhoneBook();
 	void	IncrementNumberContact();
 	const Contact	GetContact(int index_contact) const;
+	int		GetNumberContact();
+	void	DisplayAllContact(size_t n_contact, size_t len_column);
 	void	ADD();
 	void	SEARCH();
 };

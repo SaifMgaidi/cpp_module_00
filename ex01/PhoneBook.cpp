@@ -35,48 +35,75 @@ void	PhoneBook::IncrementNumberContact()
 	m_NumberContact++;
 }
 
-void	PhoneBook::SEARCH()
+int	PhoneBook::GetNumberContact()
+{
+	return (m_NumberContact);
+}
+
+void	PhoneBook::DisplayAllContact(size_t n_contact, size_t len_column)
 {
 	Contact		contact;
 	std::string	information = "";
 	size_t		len_information = 0;
-	std::string	index_contact_str = "";
-	std::istringstream	iss;
-	int			index_contact_int = -1;
 
-	for (int i = 0; i < 8; ++i)
+	for (size_t i = 0; i < n_contact; ++i)
 	{
 		contact = GetContact(i);
 		if (contact.GetInformation(0) == "")
 			continue;
-		std::cout << std::string(9, ' ');
+		std::cout << std::string(len_column - 1, ' ');
 		std::cout << i << "|";
-		for (int j = 0; j < 3; ++j)
+		for (size_t j = 0; j < 3; ++j)
 		{
 			information = contact.GetInformation(j);
 			len_information = information.size();
-			if (len_information < 10)
+			if (len_information < len_column)
 			{
-				std::cout << std::string(10 - len_information, ' ');
+				std::cout << std::string(len_column - len_information, ' ');
 				std::cout << information;
 			}
-			else if (len_information > 10)
+			else if (len_information > len_column)
 			{
-				for (int k = 0; k < 9; ++k)
+				for (size_t k = 0; k < len_column - 1; ++k)
 					std::cout << information[k];
 				std::cout << ".";
 			}
 			else
 				std::cout << information;
-			if (j < 2)
-				std::cout << "|";
+			std::cout << "|";
 		}
 		std::cout << std::endl;
 	}
-	std::cout << "Enter the index of the contact to display: ";
-	std::getline(std::cin, index_contact_str);
-	iss.str(index_contact_str);
-	if (iss.fail())
-		std::cerr << "Error\n";
-	iss >> index_contact_int;
+}
+
+void	PhoneBook::SEARCH()
+{
+	std::string	index_str = "";
+	std::istringstream	iss;
+	int			index = -1;
+	int			index_max = 0;
+
+	if (GetNumberContact() <= 0)
+	{
+		std::cout << "no contacts saved.\n";
+		return ;
+	}
+	DisplayAllContact(8, 10);
+	index_max = GetNumberContact();
+	while (true)
+	{
+		iss.clear();
+		index_str = "";
+		std::cout << "Enter the index of the contact to display: ";
+		std::getline(std::cin, index_str);
+		iss.str(index_str);
+		iss >> index;
+		if (iss.fail())
+			std::cerr << "error: Please enter a number\n";
+		else if (index < 0 || index >= index_max)
+			std::cout << "error: Please enter a number between " << 0 << " and " << index_max - 1 << std::endl;
+		else
+			break ;
+	}
+	m_Contacts[index].DisplayContact();
 }

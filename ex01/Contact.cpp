@@ -21,6 +21,7 @@ const std::string	Contact::GetInformation(int index_information) const
 
 void	Contact::DisplayContact()
 {
+	std::cout << "Information Contact\n";
 	for (int i = 0; i < 5; ++i)
 		std::cout << GetInformation(i) << std::endl;
 }

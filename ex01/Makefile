@@ -3,7 +3,7 @@ NAME = PhoneBook
 RM = rm -rf
 
 CC = c++
-FLAGS = -Wall -Werror -Wextra -I.
+FLAGS = -std=c++98 -Wall -Werror -Wextra -I.
 
 SRC = ./main.cpp \
 	  ./PhoneBook.cpp \
