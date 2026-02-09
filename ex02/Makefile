@@ -1,14 +1,12 @@
-NAME = PhoneBook
+NAME = Account
 
 RM = rm -rf
 
 CC = c++
 FLAGS = -std=c++98 -Wall -Werror -Wextra -I.
 
-SRC = ./main.cpp \
-	  ./PhoneBook.cpp \
-	  ./Contact.cpp \
-	  ./utils.cpp
+SRC = ./tests.cpp \
+	  ./Account.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
