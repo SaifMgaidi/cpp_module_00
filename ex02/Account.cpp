@@ -147,3 +147,8 @@ void	Account::displayStatus( void ) const
 	std::cout << "deposits:" << _nbDeposits << ";";
 	std::cout << "withdrawals:" << _nbWithdrawals << "\n";
 }
+
+int	Account::checkAmount( void ) const
+{
+	return (_amount);
+}
